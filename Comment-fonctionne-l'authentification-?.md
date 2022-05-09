@@ -1,5 +1,3 @@
-# Comment fonctionne l'authentification ?
-
 Cette documentation vous explique comment l’authentification a été implémentée sur l’application. Elle va vous montrer quels fichiers il faut modifier et pourquoi.
 L’authentification se base sur le composant Security de Symfony, pour plus d’informations rendez-vous sur la [documentation de Symfony](https://symfony.com/doc/current/security.html).
 
