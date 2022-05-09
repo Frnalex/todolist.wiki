@@ -35,6 +35,33 @@ security:
         Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface: 'auto'
 ```
 
+
+#### Le firewall
+Un firewall va définir comment nos utilisateurs vont être authentifiés sur certaines parties du site. Le firewall `dev` n'est utile que pour le développement et le profiler et ne devra à priori pas être modifié. Le firewall `main` est celui qui est utilisé sur notre site. On y indique que c'est le provider `app_user_provider` qui doit être utilisé.
+Le formulaire de connexion 
+Afin de s'authentifier, on définit un formulaire de connexion avec `form_login` et on indique les différentes routes à utiliser (login, logout, check). En parallèle il faut définir ces routes, dans notre cas elles sont implémentées dans `src/Controller/SecurityController.php`
+```yaml
+# config/packages/security.yaml
+security:
+    ...
+    firewalls:
+        dev:
+            pattern: ^/(_(profiler|wdt)|css|images|js)/
+            security: false
+        main:
+            lazy: true
+            provider: app_user_provider
+
+            form_login:
+                login_path: login  #l'url du formulaire
+                check_path: login_check  #l'url de verification des identifiants
+                username_parameter: _username
+                password_parameter: _password
+
+            logout:
+                path: logout  #l'url de déconnexion
+```
+
 #### Access control
 Cette partie permet de définir globalement quelle partie du site est accessible en fonction du rôle de l’utilisateur.
 ```yaml
