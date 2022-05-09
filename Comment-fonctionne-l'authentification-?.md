@@ -77,3 +77,10 @@ Dans notre cas, on indique que :
 - L'url /login est accessible sans authentification.
 - L'url /users n'est accessible qu'en étant authentifié avec un utilisateur ayant le rôle "ROLE_ADMIN".
 - Tout le reste du site n'est accessible qu'aux utiliseurs authentifiés c-à-d ayant le rôle "ROLE_USER".
+
+
+#### Les Voters
+Si nous voulons une gestion plus poussée des autorisations, il est conseillé par Symfony d'utiliser les [Voters](https://symfony.com/doc/current/security/voters.html).  
+Un voter permet d'autoriser un utilisateur à effectuer une action particulière de manière beaucoup plus précise qu'avec `access_control`.  
+Dans notre cas, nous avons mis en place un voter pour que les tâches ne puissent être supprimées que par les utilisateurs ayant créé les tâches en question et que les tâches anonymes ne puissent être supprimées par les administrateurs.
+Le voter en question se trouve dans `src/Voter/TaskVoter.php`
